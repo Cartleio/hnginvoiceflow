@@ -14,7 +14,191 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      business_profiles: {
+        Row: {
+          address: string | null
+          city: string | null
+          country: string | null
+          created_at: string
+          default_currency: string
+          default_payment_terms: string | null
+          default_tax_rate: number
+          email: string | null
+          id: string
+          invoice_counter: number
+          logo_url: string | null
+          name: string
+          phone: string | null
+          receipt_counter: number
+          tax_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          address?: string | null
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          default_currency?: string
+          default_payment_terms?: string | null
+          default_tax_rate?: number
+          email?: string | null
+          id?: string
+          invoice_counter?: number
+          logo_url?: string | null
+          name?: string
+          phone?: string | null
+          receipt_counter?: number
+          tax_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string | null
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          default_currency?: string
+          default_payment_terms?: string | null
+          default_tax_rate?: number
+          email?: string | null
+          id?: string
+          invoice_counter?: number
+          logo_url?: string | null
+          name?: string
+          phone?: string | null
+          receipt_counter?: number
+          tax_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      clients: {
+        Row: {
+          address: string | null
+          company: string | null
+          created_at: string
+          email: string | null
+          id: string
+          name: string
+          phone: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          address?: string | null
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          name: string
+          phone?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string | null
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          name?: string
+          phone?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      invoices: {
+        Row: {
+          business_snapshot: Json
+          client_id: string | null
+          client_snapshot: Json
+          created_at: string
+          currency: string
+          discount_total: number
+          discount_type: string
+          discount_value: number
+          due_date: string | null
+          id: string
+          issue_date: string
+          items: Json
+          notes: string | null
+          number: string
+          paid_at: string | null
+          payment_method: string | null
+          receipt_number: string | null
+          status: string
+          subtotal: number
+          tax_rate: number
+          tax_total: number
+          total: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          business_snapshot?: Json
+          client_id?: string | null
+          client_snapshot?: Json
+          created_at?: string
+          currency?: string
+          discount_total?: number
+          discount_type?: string
+          discount_value?: number
+          due_date?: string | null
+          id?: string
+          issue_date?: string
+          items?: Json
+          notes?: string | null
+          number: string
+          paid_at?: string | null
+          payment_method?: string | null
+          receipt_number?: string | null
+          status?: string
+          subtotal?: number
+          tax_rate?: number
+          tax_total?: number
+          total?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          business_snapshot?: Json
+          client_id?: string | null
+          client_snapshot?: Json
+          created_at?: string
+          currency?: string
+          discount_total?: number
+          discount_type?: string
+          discount_value?: number
+          due_date?: string | null
+          id?: string
+          issue_date?: string
+          items?: Json
+          notes?: string | null
+          number?: string
+          paid_at?: string | null
+          payment_method?: string | null
+          receipt_number?: string | null
+          status?: string
+          subtotal?: number
+          tax_rate?: number
+          tax_total?: number
+          total?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
